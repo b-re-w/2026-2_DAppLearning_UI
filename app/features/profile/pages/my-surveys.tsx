@@ -1,5 +1,5 @@
 export default function MySurveys() {
-    return <div>
-        My surveys page
-    </div>
+  return <div>
+    My surveys page
+  </div>
 }

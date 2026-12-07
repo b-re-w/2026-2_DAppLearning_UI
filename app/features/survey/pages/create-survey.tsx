@@ -1,5 +1,5 @@
 export default function CreateSurvey() {
-    return <div>
-        Create survey page
-    </div>
+  return <div>
+    Create survey page
+  </div>
 }
