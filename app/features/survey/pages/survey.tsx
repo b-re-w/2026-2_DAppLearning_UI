@@ -75,7 +75,7 @@ export default function Survey() {
           </CardDescription>
         </CardHeader>
         {false ? (
-          <CardContent className="overflow-y-auto h-[70vh]">
+          <CardContent className="overflow-y-auto grow basis-0 min-h-0">
             <h1 className="font-semibold text-xl pb-4">Survey Progress</h1>
             <div className="gap-5 grid grid-cols-2">
               {questions.map((q, i) => (
@@ -98,28 +98,30 @@ export default function Survey() {
             </div>
           </CardContent>
         ) : (
-          <CardContent className="overflow-y-auto h-[70vh]">
-            <Form method="post" className="grid grid-cols-2">
-              {questions.map((q, i) => (
-                <div key={i} className="flex flex-col">
-                  <span className="mt-5 mb-1">{q.question}</span>
-                  {q.options.map((o, j) => (
-                    <label key={j} className="flex items-center gap-1">
-                      <Input
-                        type="radio"
-                        name={i.toString()}
-                        value={j.toString()}
-                        className="hidden peer"
-                      ></Input>
-                      <span
-                        className="w-4 h-4 rounded-full border-2 peer-checked:bg-primary"
-                      ></span>
-                      <span className="font-semibold">{o}</span>
-                    </label>
-                  ))}
-                </div>
-              ))}
-              <Button type="submit" className="col-span-2 w-full mt-5 sticky bottom-0">
+          <CardContent className="overflow-y-auto grow basis-0 min-h-0">
+            <Form method="post" className="flex flex-col min-h-full">
+              <div className="grid grid-cols-2 pb-5">
+                {questions.map((q, i) => (
+                  <div key={i} className="flex flex-col">
+                    <span className="mt-5 mb-1">{q.question}</span>
+                    {q.options.map((o, j) => (
+                      <label key={j} className="flex items-center gap-1">
+                        <Input
+                          type="radio"
+                          name={i.toString()}
+                          value={j.toString()}
+                          className="hidden peer"
+                        ></Input>
+                        <span
+                          className="w-4 h-4 rounded-full border-2 peer-checked:bg-primary"
+                        ></span>
+                        <span className="font-semibold">{o}</span>
+                      </label>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <Button type="submit" className="w-full mt-auto sticky bottom-0">
                 Submit
               </Button>
             </Form>
