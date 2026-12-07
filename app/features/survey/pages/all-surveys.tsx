@@ -7,8 +7,8 @@ interface SurveyMeta {
   title: string;
   description: string;
   count: number;
-  view: null;
-  image: null;
+  view: number | null;
+  image: string | null;
 }
 
 export default function AllSurveys() {
@@ -47,12 +47,30 @@ export default function AllSurveys() {
     return surveyMetadata;
   };
 
+  const offChainLoader = async (): Promise<SurveyMeta[]> => {
+    return [
+      {
+        title: "New Survey",
+        description: "Override test",
+        count: 10,
+        view: 1600,
+        image: "https://avatars.githubusercontent.com/u/81044362?v=4",
+      },
+    ];
+  };
+
   useEffect(() => {
     const onChainData = async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5000));
       const onchainSurveys = await onChainLoader();
       setSurveys(onchainSurveys);
     };
     onChainData();
+    const offChainData = async () => {
+      const onchainSurveys = await offChainLoader();
+      setSurveys(onchainSurveys);
+    };
+    offChainData();
   }, []);
 
   return (
@@ -67,7 +85,7 @@ export default function AllSurveys() {
           title={survey.title}
           description={survey.description}
           view={1600}
-          count={58}
+          count={survey.count}
           image={"https://avatars.githubusercontent.com/u/81044362?v=4"}
         />
       ))}
