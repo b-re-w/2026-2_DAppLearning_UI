@@ -1,4 +1,7 @@
-export const SURVEY_FACTORY = "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+import { hardhat, kairos } from "viem/chains";
+
+export const SURVEY_FACTORY = import.meta.env.VITE_SURVEY_FACTORY as `0x${string}`;
+export const CHAIN = import.meta.env.VITE_CHAIN === "hardhat" ? hardhat : kairos;
 export const SURVEY_FACTORY_ABI = [
   {
     "inputs": [

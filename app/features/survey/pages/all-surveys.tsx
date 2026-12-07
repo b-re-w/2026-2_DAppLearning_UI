@@ -1,7 +1,6 @@
 import { createPublicClient, getContract, http } from "viem";
-import { hardhat } from "viem/chains";
 import SurveyCard from "../components/survey-card";
-import { SURVEY_ABI, SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
+import { CHAIN, SURVEY_ABI, SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
 import { useEffect, useState } from "react";
 
 interface SurveyMeta {
@@ -17,7 +16,7 @@ export default function AllSurveys() {
 
   const onChainLoader = async () => {
     const client = createPublicClient({
-      chain: hardhat,
+      chain: CHAIN,
       transport: http(),
     });
     const surveyFactoryContract = getContract({

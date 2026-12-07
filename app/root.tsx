@@ -9,7 +9,8 @@ import {
 
 import { createModal } from "@rabby-wallet/rabbykit";
 import { createConfig, http } from "@wagmi/core";
-import { hardhat } from "@wagmi/core/chains";
+import { hardhat, kairos } from "@wagmi/core/chains";
+import { CHAIN } from "./features/survey/constant";
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { WagmiProvider } from 'wagmi'
@@ -49,9 +50,10 @@ export const config = createConfig(
   })
   */
   {
-    chains: [hardhat],
+    chains: [CHAIN],
     transports: {
       [hardhat.id]: http(),
+      [kairos.id]: http(),
     },
   }
 );
