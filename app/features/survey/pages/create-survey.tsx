@@ -20,6 +20,18 @@ export const action = async ({ request }: Route.ActionArgs) => {
 // [2, 3, 2]
 export default function CreateSurvey() {
   const [options, setOptions] = useState([1]);
+  const [image, setImage] = useState("");
+
+  const uploadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const addQuestion = () => {
     setOptions([...options, 1]);
@@ -45,7 +57,7 @@ export default function CreateSurvey() {
             Build and publish a new survey to collect reliable responses
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-y-auto h-[70vh]">
           <Form method="post">
             <label className="flex flex-col mb-2">
               <h1 className="font-bold">Title</h1>
@@ -108,6 +120,31 @@ export default function CreateSurvey() {
                 +
               </Button>
             </div>
+
+            <h1 className="font-bold mb-2">Upload File</h1>
+            <Card>
+              <CardContent>
+                <div className="flex justify-center items-center relative">
+                  {image ? (
+                    <div className="flex justify-center items-center w-[300px] h-[300px] border-2 rounded-2xl">
+                      <img src={image} className="rounded-2xl object-cover w-[300px] h-[300px]" />
+                    </div>
+                  ) : (
+                    <div className="flex justify-center items-center w-[300px] h-[300px] border-2 rounded-2xl">
+                      +
+                    </div>
+                  )}
+                  <label className="absolute w-[300px] h-[300px] top-0">
+                    <Input
+                      type="file"
+                      className="hidden"
+                      name="image"
+                      onChange={uploadFile}
+                    />
+                  </label>
+                </div>
+              </CardContent>
+            </Card>
             <Button type="submit">Create</Button>
           </Form>
         </CardContent>
