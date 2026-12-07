@@ -1,5 +1,10 @@
+import SurveyCard from "~/features/survey/components/survey-card"
+
+
 export default function AllSurveys() {
-    return <div>
-        All surveys page
+  return (
+    <div>
+      <SurveyCard />
     </div>
+  )
 }
