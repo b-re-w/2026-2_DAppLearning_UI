@@ -7,8 +7,8 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "./navigation-menu";
-import { Button } from "./button";
+} from "./ui/navigation-menu";
+import { Button } from "./ui/button";
 import { rabbykit } from "~/root";
 
 // - Navigation

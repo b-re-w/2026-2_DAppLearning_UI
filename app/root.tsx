@@ -18,7 +18,7 @@ import type { Route } from "./+types/root";
 import React from "react";
 import "./app.css";
 
-import Navigation from "./components/ui/navigation";
+import Navigation from "./components/navigation";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
