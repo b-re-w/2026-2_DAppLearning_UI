@@ -51,6 +51,25 @@ export type Database = {
           },
         ]
       }
+      daily_live_survey: {
+        Row: {
+          count: number | null
+          created_at: string | null
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number | null
+          created_at?: string | null
+          id?: number
+        }
+        Update: {
+          count?: number | null
+          created_at?: string | null
+          id?: number
+        }
+        Relationships: []
+      }
       daily_visitor: {
         Row: {
           count: number | null

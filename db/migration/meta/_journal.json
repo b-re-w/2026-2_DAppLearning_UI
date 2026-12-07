@@ -29,6 +29,20 @@
       "when": 1796655096018,
       "tag": "0003_minor_kulan_gath",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796677711842,
+      "tag": "0004_regular_rick_jones",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796677784109,
+      "tag": "0005_previous_nighthawk",
+      "breakpoints": true
     }
   ]
 }
