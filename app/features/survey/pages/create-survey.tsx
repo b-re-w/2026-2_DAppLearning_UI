@@ -127,6 +127,7 @@ export default function CreateSurvey() {
                     <div key={j} className="flex items-center">
                       {j == n - 1 && j != 0 ? (
                         <Button
+                          type="button"
                           onClick={() => deleteOption(i)}
                           variant="destructive"
                           className="h-8 w-8 rounded-full mr-1"
@@ -143,6 +144,7 @@ export default function CreateSurvey() {
                       />
                       {j == n - 1 && (
                         <Button
+                          type="button"
                           onClick={() => addOption(i)}
                           className="h-8 w-8 rounded-full ml-1 bg-muted text-foreground"
                         >
@@ -157,6 +159,7 @@ export default function CreateSurvey() {
 
             <div className="flex justify-center items-center mb-4">
               <Button
+                type="button"
                 onClick={() => deleteQuestion()}
                 variant="destructive"
                 className="h-8 w-8 rounded-full mr-1"
@@ -164,6 +167,7 @@ export default function CreateSurvey() {
                 -
               </Button>
               <Button
+                type="button"
                 onClick={() => addQuestion()}
                 className="h-8 w-8 rounded-full mr-1 bg-muted text-foreground"
               >
