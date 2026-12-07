@@ -5,6 +5,10 @@
 
 import TrendCard from "../components/trend-card";
 import { TrendChart } from "../components/trend-chart";
+import type { Route } from "./+types/dashboard";
+import { supabase } from "~/postgres/supabase-client";
+import { DateTime } from "luxon";
+import { getNumberData } from "../query";
 
 // [Graph]
 // time x Live Surveys
@@ -21,6 +25,21 @@ const data = [
   { date: "2026-11-10", data: 312 },
 ];
 
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  await supabase.rpc("increment_daily_visitor", {
+    day: DateTime.now().startOf("day").toISO({ includeOffset: false }),
+  });
+  const thisWeekStart = DateTime.now()
+    .startOf("week")
+    .toISO({ includeOffset: false });
+  const thisWeekEnd = DateTime.now().toISO({ includeOffset: false });
+  const lastWeekStart = DateTime.now()
+    .startOf("week")
+    .minus({ week: 1 })
+    .toISO({ includeOffset: false });
+  return await getNumberData(lastWeekStart, thisWeekStart, thisWeekEnd);
+};
+
 export default function Dashboard() {
   return (
     <div className="flex flex-col items-center justify-center mx-15 pb-20">
@@ -30,7 +49,7 @@ export default function Dashboard() {
           value={"123,123,123"}
           trendValue={"200%"}
           trendMessage={"Trending up"}
-          periodMessage={"last 6 months"}
+          periodMessage={"last 7 days"}
         />
         <TrendCard
           title={"Live Surveys"}
