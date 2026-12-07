@@ -22,6 +22,8 @@ import {
   jsonb,
   boolean,
   serial,
+  integer,
+  doublePrecision,
 } from "drizzle-orm/pg-core";
 
 
@@ -29,8 +31,8 @@ export const survey = pgTable("survey", {
   id: varchar().notNull().primaryKey(),
   title: varchar().notNull(),
   description: text().notNull(),
-  target_number: bigint({ mode: "bigint" }).notNull(),
-  reward_amount: bigint({ mode: "bigint" }).notNull(),
+  target_number: integer().notNull(),
+  reward_amount: doublePrecision().notNull(),
   questions: jsonb().notNull(),
   owner: varchar().notNull(),
   image: text().notNull(),

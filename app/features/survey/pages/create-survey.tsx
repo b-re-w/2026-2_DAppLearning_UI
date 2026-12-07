@@ -17,6 +17,7 @@ import {
 import { SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
 import { decodeEventLog, parseEther } from "viem";
 import type { Route } from "./+types/create-survey";
+import { supabase } from "~/postgres/supabase-client";
 
 
 //// Backend cannot access to browser's metamask so we cannot use action to handle form submission.
@@ -27,15 +28,33 @@ import type { Route } from "./+types/create-survey";
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
   const metadata = JSON.parse(formData.get("metadata") as string);
-  const image = formData.get("image");
-  console.log(metadata);
-  console.log(image);
+  const imageFile = formData.get("image") as File;
+
+  const { data, error } = await supabase.storage
+    .from("images")
+    .upload(metadata.id, imageFile);
+  if (!error) {
+    const publicUrl = await supabase.storage
+      .from("images")
+      .getPublicUrl(data.path);
+    await supabase.from("survey").insert({
+      id: metadata.id,
+      title: metadata.title,
+      description: metadata.description,
+      target_number: metadata.targetNumber,
+      reward_amount: metadata.rewardAmount,
+      image: publicUrl.data.publicUrl,
+      questions: metadata.questions,
+      owner: metadata.owner,
+    });
+  }
 };
 
 // [2, 3, 2]
 export default function CreateSurvey() {
   const [options, setOptions] = useState([1]);
   const [image, setImage] = useState("");
+  const [formImage, setFormImage] = useState<File>();
   const { writeContract, data: hash } = useWriteContract();
   const { data: receipt, isFetched } = useWaitForTransactionReceipt({
     hash,
@@ -88,6 +107,8 @@ export default function CreateSurvey() {
     const description = formData.get("description") as string;
     const targetNumber = formData.get("target") as string;
     const poolSize = formData.get("pool") as string;
+    const formImg = formData.get("image") as File;
+    setFormImage(formImg);
     writeContract({
       address: SURVEY_FACTORY,
       abi: SURVEY_FACTORY_ABI,
@@ -108,12 +129,12 @@ export default function CreateSurvey() {
       targetNumber,
       rewardAmount: Number(poolSize) / Number(targetNumber),
       questions,
-      address,
+      owner: address,
     });
   };
 
   useEffect(() => {
-    if (!isFetched || !receipt) return;
+    if (!isFetched || !receipt || !formImage) return;
     const callAction = async () => {
       let contractAddress;
       for (const log of receipt?.logs) {
@@ -132,7 +153,7 @@ export default function CreateSurvey() {
         id: contractAddress,
       };
       formData.append("metadata", JSON.stringify(newSurveyMeta));
-      formData.append("image", image);
+      formData.append("image", formImage);
       await fetch("/survey/create", {
         method: "post",
         body: formData,
