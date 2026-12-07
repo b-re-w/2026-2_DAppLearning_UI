@@ -11,6 +11,9 @@ import { createModal } from "@rabby-wallet/rabbykit";
 import { createConfig, http } from "@wagmi/core";
 import { hardhat } from "@wagmi/core/chains";
 
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { WagmiProvider } from 'wagmi'
+
 import type { Route } from "./+types/root";
 import React from "react";
 import "./app.css";
@@ -57,6 +60,8 @@ export const rabbykit = createModal({
   wagmi: config,
 });
 
+const queryClient = new QueryClient()
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -83,8 +88,12 @@ export default function App() {
     <div className="py-20 px-5 h-screen">
       {/* {tsxElement} */}
       {/* {tsElement} */}
-      <Navigation />
-      <Outlet />
+      <WagmiProvider config={config}>
+        <QueryClientProvider client={queryClient}>
+          <Navigation />
+          <Outlet />
+        </QueryClientProvider>
+      </WagmiProvider>
     </div>
   );  // will be returned to Layout, index.tsx will be rendered in the Outlet
 }
