@@ -9,9 +9,13 @@ import {
   CardTitle,
 } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
-import { useWaitForTransactionReceipt, useWriteContract } from "wagmi";
+import {
+  useAccount,
+  useWaitForTransactionReceipt,
+  useWriteContract,
+} from "wagmi";
 import { SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
-import { parseEther } from "viem";
+import { decodeEventLog, parseEther } from "viem";
 import type { Route } from "./+types/create-survey";
 
 
@@ -21,7 +25,11 @@ import type { Route } from "./+types/create-survey";
 //  console.log(formData);
 //};
 export const action = async ({ request }: Route.ActionArgs) => {
-  console.log("called");
+  const formData = await request.formData();
+  const metadata = JSON.parse(formData.get("metadata") as string);
+  const image = formData.get("image");
+  console.log(metadata);
+  console.log(image);
 };
 
 // [2, 3, 2]
@@ -29,7 +37,11 @@ export default function CreateSurvey() {
   const [options, setOptions] = useState([1]);
   const [image, setImage] = useState("");
   const { writeContract, data: hash } = useWriteContract();
-  const { data: receipt, isFetched } = useWaitForTransactionReceipt({ hash });
+  const { data: receipt, isFetched } = useWaitForTransactionReceipt({
+    hash,
+  });
+  const [surveyMeta, setSurveyMeta] = useState({});
+  const { address } = useAccount();
 
   const uploadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -61,7 +73,7 @@ export default function CreateSurvey() {
     question: string;
     options: string[];
   }
-  const createSurvey = (e: React.FormEvent<HTMLFormElement>) => {
+  const createSurvey = async (e: React.FormEvent<HTMLFormElement>) => {
     const formData = new FormData(e.currentTarget);
     const questionsData = formData.getAll("q") as string[];
     const questions = questionsData.map((q, i) => {
@@ -90,13 +102,40 @@ export default function CreateSurvey() {
       ],
       value: parseEther(poolSize),
     });
+    setSurveyMeta({
+      title,
+      description,
+      targetNumber,
+      rewardAmount: Number(poolSize) / Number(targetNumber),
+      questions,
+      address,
+    });
   };
 
   useEffect(() => {
-    if (!isFetched) return;
+    if (!isFetched || !receipt) return;
     const callAction = async () => {
+      let contractAddress;
+      for (const log of receipt?.logs) {
+        const event = decodeEventLog({
+          abi: SURVEY_FACTORY_ABI,
+          data: log.data,
+          topics: log.topics,
+        });
+        if (event.eventName === "SurveyCreated") {
+          contractAddress = event.args.surveyAddress;
+        }
+      }
+      const formData = new FormData();
+      const newSurveyMeta = {
+        ...surveyMeta,
+        id: contractAddress,
+      };
+      formData.append("metadata", JSON.stringify(newSurveyMeta));
+      formData.append("image", image);
       await fetch("/survey/create", {
         method: "post",
+        body: formData,
       });
     };
     callAction();
