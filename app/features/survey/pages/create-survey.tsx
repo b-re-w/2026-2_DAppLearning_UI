@@ -71,7 +71,7 @@ export default function CreateSurvey() {
             <h1 className="font-bold mb-2">Questions</h1>
             {options.map((n, i) => (
               <div key={i} className="mb-4">
-                <Input type="text" placeholder="Question" name="q" />
+                <Input type="text" placeholder="Question" name="q" className="not-placeholder-shown:bg-muted"/>
                 <div>
                   {Array.from({ length: n }).map((_, j) => (
                     <div key={j} className="flex items-center">
