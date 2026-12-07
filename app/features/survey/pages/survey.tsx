@@ -11,10 +11,73 @@ import {
 } from "~/components/ui/card";
 import MessageBubble from "../components/message-bubble";
 
+interface Questions {
+  question: string;
+  options: string[];
+}
+
+const questions: Questions[] = [
+  {
+    question: "블록체인을 처음 접하게 된 계기는 무엇인가요?",
+    options: ["투자", "수업·학업", "개발 프로젝트", "뉴스·커뮤니티", "지인 추천"],
+  },
+  {
+    question: "주로 사용하는 지갑은 무엇인가요?",
+    options: ["MetaMask", "Rabby", "Phantom", "하드웨어 지갑", "사용하지 않음"],
+  },
+  {
+    question: "가장 자주 사용하는 네트워크는?",
+    options: ["Ethereum", "Arbitrum", "Base", "Solana", "기타"],
+  },
+  {
+    question: "DApp을 사용할 때 가장 불편한 점은?",
+    options: ["가스비", "느린 처리 속도", "복잡한 지갑 연결", "보안 걱정"],
+  },
+  {
+    question: "가장 관심 있는 블록체인 분야는?",
+    options: ["DeFi", "NFT", "DAO", "게임", "인프라·레이어2"],
+  },
+  {
+    question: "스마트 컨트랙트 개발 경험은 어느 정도인가요?",
+    options: ["없음", "튜토리얼 수준", "테스트넷 배포", "메인넷 배포"],
+  },
+  {
+    question: "설문 참여 보상으로 가장 선호하는 것은?",
+    options: ["토큰", "NFT", "포인트", "보상 없이도 참여"],
+  },
+  {
+    question: "온체인 설문에서 가장 중요하다고 생각하는 것은?",
+    options: ["익명성", "결과의 투명성", "보상의 공정성", "참여의 간편함"],
+  },
+];
+
 
 export default function Survey() {
   return (
     <div className="grid grid-cols-3 w-screen gap-3">
+      <Card className="col-span-2">
+        <CardHeader>
+          <CardTitle className="font-extrabold text-3xl">
+            Sample Survey
+          </CardTitle>
+          <CardDescription>
+            This is a sample survey. Let's join to get Rewards
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="overflow-y-auto h-[70vh]">
+          <h1 className="font-semibold text-xl">Survey Progress</h1>
+          {questions.map((q, i) => (
+            <div key={i} className="flex flex-col">
+              <h1>{q.question}</h1>
+              <div className="pl-2">
+                {q.options.map((o, j) => (
+                  <div key={j}>{o}</div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
       <Card className="col-span-1 flex flex-col">
         <CardHeader>
           <CardTitle>Live Chat</CardTitle>
@@ -37,20 +100,6 @@ export default function Survey() {
               <SendIcon />
             </Button>
           </Form>
-        </CardFooter>
-      </Card>
-      <Card className="col-span-2 h-fit">
-        <CardHeader>
-          <CardTitle>Sample Survey</CardTitle>
-          <CardDescription>
-            This is a sample survey. Let's join to get Rewards
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p>Card Content</p>
-        </CardContent>
-        <CardFooter>
-          <p>Card Footer</p>
         </CardFooter>
       </Card>
     </div>
