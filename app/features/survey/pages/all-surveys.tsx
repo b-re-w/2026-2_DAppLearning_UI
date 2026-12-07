@@ -9,6 +9,7 @@ interface SurveyMeta {
   count: number;
   view: number | null;
   image: string | null;
+  address: string;
 }
 
 export default function AllSurveys() {
@@ -41,6 +42,7 @@ export default function AllSurveys() {
           count: answers.length,
           view: null,
           image: null,
+          address: surveyAddress,
         };
       })
     );
@@ -55,13 +57,14 @@ export default function AllSurveys() {
         count: 10,
         view: 1600,
         image: "https://avatars.githubusercontent.com/u/81044362?v=4",
+        address: "",
       },
     ];
   };
 
   useEffect(() => {
     const onChainData = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 5000));
+      await new Promise((resolve) => setTimeout(resolve, 3000));
       const onchainSurveys = await onChainLoader();
       setSurveys(onchainSurveys);
     };
@@ -87,6 +90,7 @@ export default function AllSurveys() {
           view={1600}
           count={survey.count}
           image={"https://avatars.githubusercontent.com/u/81044362?v=4"}
+          address={survey.address}
         />
       ))}
     </div>

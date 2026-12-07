@@ -17,15 +17,17 @@ export default function SurveyCard({
   view,
   count,
   image,
+  address,
 }: {
   title: string;
   description: string;
   view: number;
   count: number;
   image: string;
+  address: string;
 }) {
   return (
-    <Link to="/survey/surveyId">
+    <Link to={`/survey/${address}`}>
       <Card className="max-w-92">
         <CardHeader>
           <div className="flex flex-row justify-between items-center">
@@ -50,7 +52,9 @@ export default function SurveyCard({
           />
         </CardContent>
         <CardFooter>
-          <Button className="w-full">Join</Button>
+          <Button className="w-full">
+            <Link to={`/survey/${address}`}>Join</Link>
+          </Button>
         </CardFooter>
       </Card>
     </Link>
