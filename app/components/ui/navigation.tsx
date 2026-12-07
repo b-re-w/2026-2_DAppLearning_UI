@@ -26,6 +26,7 @@ import { rabbykit } from "~/root";
 //   - RainbowKit
 //   - AppKit
 //   - RabbyKit
+//   - Wagmi (Commonly used)
 //   - ...
 
 export default function Navigation() {
