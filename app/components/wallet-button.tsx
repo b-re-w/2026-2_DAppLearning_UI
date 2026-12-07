@@ -4,21 +4,16 @@ import { Button } from "./ui/button";
 
 
 export default function WalletButton() {
-  const { address, isConnected } = useAccount();
+  const { isConnected } = useAccount();
   const { disconnect } = useDisconnect();
-  console.log(isConnected);
 
   return (
-    <Button
-      onClick={() => {
-        rabbykit.open();
-      }}
-    >
+    <div>
       {isConnected ? (
         <Button onClick={() => disconnect()}>Disconnect</Button>
       ) : (
-        "Connect"
+        <Button onClick={() => rabbykit.open()}>Connect</Button>
       )}
-    </Button>
+    </div>
   );
 }
