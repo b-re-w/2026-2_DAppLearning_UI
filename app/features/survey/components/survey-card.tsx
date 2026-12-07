@@ -11,30 +11,42 @@ import {
 } from "~/components/ui/card"
 
 
-export default function SurveyCard() {
+export default function SurveyCard({
+  title,
+  description,
+  view,
+  count,
+  image,
+}: {
+  title: string;
+  description: string;
+  view: number;
+  count: number;
+  image: string;
+}) {
   return (
     <Link to="/survey/surveyId">
       <Card className="max-w-92">
         <CardHeader>
           <div className="flex flex-row justify-between items-center">
-            <CardTitle>Sample Survey</CardTitle>
+            <CardTitle>{title}</CardTitle>
             <div className="flex flex-row gap-2">
               <div className="flex flex-row text-xs gap-0.5">
-                <EyeIcon size={17} /> 1600
+                <EyeIcon size={17} /> {view}
               </div>
               <div className="flex flex-row text-xs gap-0.5">
-                <UsersIcon size={17} /> 58
+                <UsersIcon size={17} /> {count}
               </div>
             </div>
           </div>
           <CardDescription className="line-clamp-2 min-h-10">
-            This is a sample survey. Let's join to get Rewards
+            {description}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <img
             className="rounded-2xl"
-            src={"https://avatars.githubusercontent.com/u/81044362?v=4"}
+            src={image}
           />
         </CardContent>
         <CardFooter>
