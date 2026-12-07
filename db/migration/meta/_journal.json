@@ -15,6 +15,20 @@
       "when": 1796653883387,
       "tag": "0001_milky_the_phantom",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796654895250,
+      "tag": "0002_previous_dark_phoenix",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796655096018,
+      "tag": "0003_minor_kulan_gath",
+      "breakpoints": true
     }
   ]
 }

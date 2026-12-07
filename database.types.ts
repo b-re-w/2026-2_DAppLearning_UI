@@ -17,17 +17,20 @@ export type Database = {
       answer: {
         Row: {
           answers: Json | null
+          created_at: string | null
           id: number
           survey_id: string | null
         }
         ComputedFields: never
         Insert: {
           answers?: Json | null
+          created_at?: string | null
           id?: number
           survey_id?: string | null
         }
         Update: {
           answers?: Json | null
+          created_at?: string | null
           id?: number
           survey_id?: string | null
         }
@@ -48,8 +51,28 @@ export type Database = {
           },
         ]
       }
+      daily_visitor: {
+        Row: {
+          count: number | null
+          day_start: string
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number | null
+          day_start: string
+          id?: number
+        }
+        Update: {
+          count?: number | null
+          day_start?: string
+          id?: number
+        }
+        Relationships: []
+      }
       survey: {
         Row: {
+          created_at: string | null
           description: string
           finish: boolean | null
           id: string
@@ -63,6 +86,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          created_at?: string | null
           description: string
           finish?: boolean | null
           id: string
@@ -75,6 +99,7 @@ export type Database = {
           view?: number | null
         }
         Update: {
+          created_at?: string | null
           description?: string
           finish?: boolean | null
           id?: string
@@ -104,7 +129,7 @@ export type Database = {
       }
     }
     Functions: {
-      [_ in never]: never
+      increment_daily_visitor: { Args: { day: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
