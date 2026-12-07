@@ -19,7 +19,7 @@ export default function Survey() {
         <CardHeader>
           <CardTitle>Live Chat</CardTitle>
         </CardHeader>
-        <CardContent className="flex flex-col gap-5">
+        <CardContent className="flex flex-col gap-5 overflow-y-auto h-[70vh]">
           {Array.from({ length: 20 }).map((_, i) => (
             <MessageBubble key={i} sender={i % 2 == 0} />
           ))}
