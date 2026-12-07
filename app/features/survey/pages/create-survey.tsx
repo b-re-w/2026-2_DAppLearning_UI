@@ -58,17 +58,17 @@ export default function CreateSurvey() {
           </CardDescription>
         </CardHeader>
         <CardContent className="overflow-y-auto h-[70vh]">
-          <Form method="post">
-            <label className="flex flex-col mb-2">
-              <h1 className="font-bold">Title</h1>
+          <Form method="post" encType="multipart/form-data">
+            <label className="flex flex-col mb-4">
+              <h1 className="font-bold mb-2">Title</h1>
               <Input type="text" name="title" />
             </label>
-            <label className="flex flex-col mb-2">
-              <h1 className="font-bold">Description</h1>
+            <label className="flex flex-col mb-4">
+              <h1 className="font-bold mb-2">Description</h1>
               <Input type="text" name="description" />
             </label>
 
-            <h1 className="font-bold">Questions</h1>
+            <h1 className="font-bold mb-2">Questions</h1>
             {options.map((n, i) => (
               <div key={i} className="mb-4">
                 <Input type="text" placeholder="Question" name="q" />
