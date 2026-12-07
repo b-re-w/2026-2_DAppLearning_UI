@@ -2,11 +2,11 @@ import { Link } from "react-router";
 import {
   NavigationMenu,
   NavigationMenuContent,
-  NavigationMenuIndicator,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "./navigation-menu";
 import { Button } from "./button";
 import { rabbykit } from "~/root";
@@ -37,22 +37,28 @@ export default function Navigation() {
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuLink href="/" className="font-medium">Dashboard</NavigationMenuLink>
+            <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+              <Link to="/docs">
+                Dashboard
+              </Link>
+            </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuTrigger>Survey</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-2">
-                  <NavigationMenuLink render={<Link to="/" />} className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
-                    <div className="text-lg font-medium">shadcn/ui</div>
-                    <p className="text-muted-foreground text-sm leading-tight">
-                      Beautifully designed components built with Radix UI and Tailwind CSS.
-                    </p>
+                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
+                    <Link to="/">
+                      <div className="text-lg font-medium">shadcn/ui</div>
+                      <p className="text-muted-foreground text-sm leading-tight">
+                        Beautifully designed components built with Radix UI and Tailwind CSS.
+                      </p>
+                    </Link>
                   </NavigationMenuLink>
                 </li>
                 <li>
-                  <NavigationMenuLink>
+                  <NavigationMenuLink asChild className="flex-col items-start gap-1">
                     <Link to="/survey/all">
                       <div className="text-sm leading-none font-medium">
                         All surveys
@@ -64,7 +70,7 @@ export default function Navigation() {
                   </NavigationMenuLink>
                 </li>
                 <li>
-                  <NavigationMenuLink>
+                  <NavigationMenuLink asChild className="flex-col items-start gap-1">
                     <Link to="/survey/create">
                       <div className="text-sm leading-none font-medium">
                         Create survey
@@ -84,15 +90,17 @@ export default function Navigation() {
             <NavigationMenuContent>
               <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-2">
-                  <NavigationMenuLink render={<Link to="/" />} className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
-                    <div className="text-lg font-medium">shadcn/ui</div>
-                    <p className="text-muted-foreground text-sm leading-tight">
-                      Beautifully designed components built with Radix UI and Tailwind CSS.
-                    </p>
+                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
+                    <Link to="/">
+                      <div className="text-lg font-medium">shadcn/ui</div>
+                      <p className="text-muted-foreground text-sm leading-tight">
+                        Beautifully designed components built with Radix UI and Tailwind CSS.
+                      </p>
+                    </Link>
                   </NavigationMenuLink>
                 </li>
                 <li>
-                  <NavigationMenuLink>
+                  <NavigationMenuLink asChild className="flex-col items-start gap-1">
                     <Link to="/archive/finished">
                       <div className="text-sm leading-none font-medium">
                         Finished surveys
@@ -112,15 +120,17 @@ export default function Navigation() {
             <NavigationMenuContent>
               <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-2">
-                  <NavigationMenuLink render={<Link to="/" />} className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
-                    <div className="text-lg font-medium">shadcn/ui</div>
-                    <p className="text-muted-foreground text-sm leading-tight">
-                      Beautifully designed components built with Radix UI and Tailwind CSS.
-                    </p>
+                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
+                    <Link to="/">
+                      <div className="text-lg font-medium">shadcn/ui</div>
+                      <p className="text-muted-foreground text-sm leading-tight">
+                        Beautifully designed components built with Radix UI and Tailwind CSS.
+                      </p>
+                    </Link>
                   </NavigationMenuLink>
                 </li>
                 <li>
-                  <NavigationMenuLink>
+                  <NavigationMenuLink asChild className="flex-col items-start gap-1">
                     <Link to="/profile/surveys">
                       <div className="text-sm leading-none font-medium">
                         My surveys
@@ -132,7 +142,7 @@ export default function Navigation() {
                   </NavigationMenuLink>
                 </li>
                 <li>
-                  <NavigationMenuLink>
+                  <NavigationMenuLink asChild className="flex-col items-start gap-1">
                     <Link to="/profile/responses">
                       <div className="text-sm leading-none font-medium">
                         My responses
