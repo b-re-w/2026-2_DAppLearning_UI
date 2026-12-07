@@ -37,18 +37,41 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
     .startOf("week")
     .minus({ week: 1 })
     .toISO({ includeOffset: false });
-  return await getNumberData(lastWeekStart, thisWeekStart, thisWeekEnd);
+  const { data: liveSurveyCount } = await supabase
+    .from("daily_live_survey")
+    .select("count, created_at")
+    .order("created_at");
+  let formedLivedSurveyCount = [
+    {
+      date: "",
+      data: 0,
+    },
+  ];
+  if (liveSurveyCount) {
+    formedLivedSurveyCount = liveSurveyCount.map((c) => {
+      return {
+        date: c.created_at!.slice(0, 10),
+        data: c.count!,
+      };
+    });
+  }
+
+  const numberCard = await getNumberData(lastWeekStart, thisWeekStart, thisWeekEnd);
+  return {
+    ...numberCard,
+    formedLivedSurveyCount,
+  };
 };
 
-export default function Dashboard() {
+export default function Dashboard({ loaderData }: Route.ComponentProps) {
   return (
     <div className="flex flex-col items-center justify-center mx-15 pb-20">
       <div className="grid grid-cols-3 mt-10 gap-5 w-full">
         <TrendCard
           title={"Total Visitors"}
-          value={"123,123,123"}
-          trendValue={"200%"}
-          trendMessage={"Trending up"}
+          value={loaderData.value}
+          trendValue={loaderData.trendValue + "%"}
+          trendMessage={loaderData.upAndDown ? "Trending Up" : "Trending Down"}
           periodMessage={"last 7 days"}
         />
         <TrendCard
@@ -72,7 +95,7 @@ export default function Dashboard() {
           description={"Daily live survey count"}
           trendMessage={""}
           periodMessage={""}
-          chartData={data}
+          chartData={loaderData.formedLivedSurveyCount}
         />
         <TrendChart
           title={"Archived Surveys"}
