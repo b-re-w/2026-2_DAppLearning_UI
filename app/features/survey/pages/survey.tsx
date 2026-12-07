@@ -96,21 +96,30 @@ export default function Survey() {
             </div>
           </CardContent>
         ) : (
-          <CardContent>
-            <Form method="post">
-              <label className="flex items-center gap-1">
-                <Input
-                  type="radio"
-                  name="question0"
-                  value={"0"}
-                  className="hidden peer"
-                ></Input>
-                <span
-                  className="w-4 h-4 rounded-full border-2 peer-checked:bg-primary"
-                ></span>
-                <span className="font-semibold">Option0</span>
-              </label>
-              <Button type="submit">Submit</Button>
+          <CardContent className="overflow-y-auto h-[70vh]">
+            <Form method="post" className="grid grid-cols-2">
+              {questions.map((q, i) => (
+                <div key={i} className="flex flex-col">
+                  <span className="mt-5 mb-1">{q.question}</span>
+                  {q.options.map((o, j) => (
+                    <label key={j} className="flex items-center gap-1">
+                      <Input
+                        type="radio"
+                        name={i.toString()}
+                        value={j.toString()}
+                        className="hidden peer"
+                      ></Input>
+                      <span
+                        className="w-4 h-4 rounded-full border-2 peer-checked:bg-primary"
+                      ></span>
+                      <span className="font-semibold">{o}</span>
+                    </label>
+                  ))}
+                </div>
+              ))}
+              <Button type="submit" className="col-span-2 w-full mt-5 sticky bottom-0">
+                Submit
+              </Button>
             </Form>
           </CardContent>
         )}
