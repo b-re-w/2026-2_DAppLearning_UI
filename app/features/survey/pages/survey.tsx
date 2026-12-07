@@ -16,7 +16,9 @@ import type { Route } from "./+types/survey";
 
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
-  console.log(formData);
+  // [2, 1, 0, ...]
+  const answers = Object.fromEntries(formData);
+  console.log(Object.values(answers).map((str) => Number(str)));
 };
 
 interface Questions {
