@@ -64,7 +64,7 @@ const questions: Questions[] = [
 
 export default function Survey() {
   return (
-    <div className="grid grid-cols-3 w-screen gap-3">
+    <div className="grid grid-cols-3 w-full gap-3">
       <Card className="col-span-2">
         <CardHeader>
           <CardTitle className="font-extrabold text-3xl">
