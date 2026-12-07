@@ -86,19 +86,19 @@ export default function AllSurveys({ loaderData }: Route.ComponentProps) {
     ];
   };
 
-  useEffect(() => {
-    const onChainData = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 3000));
-      const onchainSurveys = await onChainLoader();
-      setSurveys(onchainSurveys);
-    };
-    onChainData();
+  // useEffect(() => {
+  //   const onChainData = async () => {
+  //     await new Promise((resolve) => setTimeout(resolve, 3000));
+  //     const onchainSurveys = await onChainLoader();
+  //     setSurveys(onchainSurveys);
+  //   };
+  //   onChainData();
     // const offChainData = async () => {
     //   const onchainSurveys = await offChainLoader();
     //   setSurveys(onchainSurveys);
     // };
     // offChainData();
-  }, []);
+  // }, []);
 
   return (
     <div className="grid grid-cols-4 gap-4">
@@ -111,7 +111,7 @@ export default function AllSurveys({ loaderData }: Route.ComponentProps) {
           key={index}
           title={survey.title}
           description={survey.description}
-          view={survey.view ?? 0}
+          view={survey.view!}
           count={survey.count}
           image={survey.image!}
           address={survey.address}
