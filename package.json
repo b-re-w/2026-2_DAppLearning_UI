@@ -24,6 +24,7 @@
     "drizzle-orm": "^0.45.4",
     "isbot": "^5.1.36",
     "lucide-react": "^1.59.0",
+    "luxon": "^3.7.2",
     "postgres": "^4.2.0",
     "radix-ui": "^1.8.3",
     "react": "^19.2.8",
@@ -38,6 +39,7 @@
   "devDependencies": {
     "@react-router/dev": "^8.4.0",
     "@tailwindcss/vite": "^4.2.2",
+    "@types/luxon": "^3.7.6",
     "@types/node": "^22",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
