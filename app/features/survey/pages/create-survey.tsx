@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Form } from "react-router";
 import { Button } from "~/components/ui/button";
 import {
@@ -9,9 +9,10 @@ import {
   CardTitle,
 } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
-import { useWriteContract } from "wagmi";
+import { useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 import { SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
 import { parseEther } from "viem";
+import type { Route } from "./+types/create-survey";
 
 
 //// Backend cannot access to browser's metamask so we cannot use action to handle form submission.
@@ -19,12 +20,16 @@ import { parseEther } from "viem";
 //  const formData = await request.formData();
 //  console.log(formData);
 //};
+export const action = async ({ request }: Route.ActionArgs) => {
+  console.log("called");
+};
 
 // [2, 3, 2]
 export default function CreateSurvey() {
   const [options, setOptions] = useState([1]);
   const [image, setImage] = useState("");
-  const { writeContract } = useWriteContract();
+  const { writeContract, data: hash } = useWriteContract();
+  const { data: receipt, isFetched } = useWaitForTransactionReceipt({ hash });
 
   const uploadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -86,6 +91,16 @@ export default function CreateSurvey() {
       value: parseEther(poolSize),
     });
   };
+
+  useEffect(() => {
+    if (!isFetched) return;
+    const callAction = async () => {
+      await fetch("/survey/create", {
+        method: "post",
+      });
+    };
+    callAction();
+  }, [receipt]);
 
   return (
     <div className="flex justify-center w-full">
