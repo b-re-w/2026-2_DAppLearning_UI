@@ -9,7 +9,15 @@ import {
   CardHeader,
   CardTitle,
 } from "~/components/ui/card";
+import { Input } from "~/components/ui/input";
 import MessageBubble from "../components/message-bubble";
+import type { Route } from "./+types/survey";
+
+
+export const action = async ({ request }: Route.ActionArgs) => {
+  const formData = await request.formData();
+  console.log(formData);
+};
 
 interface Questions {
   question: string;
@@ -64,28 +72,48 @@ export default function Survey() {
             This is a sample survey. Let's join to get Rewards
           </CardDescription>
         </CardHeader>
-        <CardContent className="overflow-y-auto h-[70vh]">
-          <h1 className="font-semibold text-xl pb-4">Survey Progress</h1>
-          <div className="gap-5 grid grid-cols-2">
-            {questions.map((q, i) => (
-              <div key={i} className="flex flex-col">
-                <h1 className="font-bold pb-2">{q.question}</h1>
-                <div className="flex flex-col gap-2">
-                  {q.options.map((o, j) => (
-                    <div key={j} className="flex flex-row justify-center items-center relative">
-                      <div className="left-2 absolute text-xs font-semibold">
-                        {o}
+        {false ? (
+          <CardContent className="overflow-y-auto h-[70vh]">
+            <h1 className="font-semibold text-xl pb-4">Survey Progress</h1>
+            <div className="gap-5 grid grid-cols-2">
+              {questions.map((q, i) => (
+                <div key={i} className="flex flex-col">
+                  <h1 className="font-bold pb-2">{q.question}</h1>
+                  <div className="flex flex-col gap-2">
+                    {q.options.map((o, j) => (
+                      <div key={j} className="flex flex-row justify-center items-center relative">
+                        <div className="left-2 absolute text-xs font-semibold">
+                          {o}
+                        </div>
+                        <div className="w-full bg-muted h-5 rounded-full">
+                          <div className="bg-[#88a49c] w-14 h-5 rounded-full"></div>
+                        </div>
                       </div>
-                      <div className="w-full bg-muted h-5 rounded-full">
-                        <div className="bg-[#88a49c] w-14 h-5 rounded-full"></div>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
+              ))}
+            </div>
+          </CardContent>
+        ) : (
+          <CardContent>
+            <Form method="post">
+              <label className="flex items-center gap-1">
+                <Input
+                  type="radio"
+                  name="question0"
+                  value={"0"}
+                  className="hidden peer"
+                ></Input>
+                <span
+                  className="w-4 h-4 rounded-full border-2 peer-checked:bg-primary"
+                ></span>
+                <span className="font-semibold">Option0</span>
+              </label>
+              <Button type="submit">Submit</Button>
+            </Form>
+          </CardContent>
+        )}
       </Card>
       <Card className="col-span-1 flex flex-col">
         <CardHeader>
