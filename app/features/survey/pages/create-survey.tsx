@@ -49,15 +49,15 @@ export default function CreateSurvey() {
   };
 
   return (
-    <div className="flex w-full">
-      <Card className="w-full max-w-xl">
+    <div className="flex justify-center w-full">
+      <Card className="w-full max-w-xl mb-5">
         <CardHeader>
           <CardTitle>Create Survey</CardTitle>
           <CardDescription>
             Build and publish a new survey to collect reliable responses
           </CardDescription>
         </CardHeader>
-        <CardContent className="overflow-y-auto h-[70vh]">
+        <CardContent>
           <Form method="post" encType="multipart/form-data">
             <label className="flex flex-col mb-4">
               <h1 className="font-bold mb-2">Title</h1>
@@ -122,7 +122,7 @@ export default function CreateSurvey() {
             </div>
 
             <h1 className="font-bold mb-2">Upload File</h1>
-            <Card>
+            <Card className="mb-5">
               <CardContent>
                 <div className="flex justify-center items-center relative">
                   {image ? (
@@ -145,7 +145,9 @@ export default function CreateSurvey() {
                 </div>
               </CardContent>
             </Card>
-            <Button type="submit">Create</Button>
+            <Button type="submit" className="w-full">
+              Create
+            </Button>
           </Form>
         </CardContent>
       </Card>
