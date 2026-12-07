@@ -8,8 +8,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "./ui/navigation-menu";
-import { Button } from "./ui/button";
-import { rabbykit } from "~/root";
+import WalletButton from "./wallet-button";
 
 // - Navigation
 //   - Dashboard
@@ -160,7 +159,7 @@ export default function Navigation() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <Button onClick={ () => { rabbykit.open()} }>Connect</Button>
+      <WalletButton />
     </div>
   </nav>
   )
