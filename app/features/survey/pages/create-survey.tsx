@@ -19,7 +19,22 @@ export const action = async ({ request }: Route.ActionArgs) => {
 
 // [2, 3, 2]
 export default function CreateSurvey() {
-  const [options, setOptions] = useState([1, 2, 3]);
+  const [options, setOptions] = useState([1]);
+
+  const addQuestion = () => {
+    setOptions([...options, 1]);
+  };
+  const deleteQuestion = () => {
+    if (options.length <= 1) return;
+    setOptions(options.slice(0, options.length - 1));
+  };
+  const addOption = (i: number) => {
+    setOptions(options.map((o, j) => (i == j ? o + 1 : o)));
+  };
+  const deleteOption = (i: number) => {
+    if (options[i] <= 1) return;
+    setOptions(options.map((o, j) => (i == j ? o - 1 : o)));
+  };
 
   return (
     <div className="flex w-full">
@@ -41,22 +56,58 @@ export default function CreateSurvey() {
               <Input type="text" name="description" />
             </label>
 
+            <h1 className="font-bold">Questions</h1>
             {options.map((n, i) => (
-              <div key={i} className="my-4">
+              <div key={i} className="mb-4">
                 <Input type="text" placeholder="Question" name="q" />
-                <div className="ml-8">
+                <div>
                   {Array.from({ length: n }).map((_, j) => (
-                    <Input
-                      key={j}
-                      type="text"
-                      placeholder="Option"
-                      name={i.toString()}
-                    />
+                    <div key={j} className="flex items-center">
+                      {j == n - 1 && j != 0 ? (
+                        <Button
+                          onClick={() => deleteOption(i)}
+                          variant="destructive"
+                          className="h-8 w-8 rounded-full mr-1"
+                        >
+                          -
+                        </Button>
+                      ) : (
+                        <div className="h-8 w-8 rounded-full mr-1.5"></div>
+                      )}
+                      <Input
+                        type="text"
+                        placeholder="Option"
+                        name={i.toString()}
+                      />
+                      {j == n - 1 && (
+                        <Button
+                          onClick={() => addOption(i)}
+                          className="h-8 w-8 rounded-full ml-1 bg-muted text-foreground"
+                        >
+                          +
+                        </Button>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
             ))}
 
+            <div className="flex justify-center items-center mb-4">
+              <Button
+                onClick={() => deleteQuestion()}
+                variant="destructive"
+                className="h-8 w-8 rounded-full mr-1"
+              >
+                -
+              </Button>
+              <Button
+                onClick={() => addQuestion()}
+                className="h-8 w-8 rounded-full mr-1 bg-muted text-foreground"
+              >
+                +
+              </Button>
+            </div>
             <Button type="submit">Create</Button>
           </Form>
         </CardContent>
