@@ -45,14 +45,14 @@ export default function Navigation() {
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuTrigger>Survey</NavigationMenuTrigger>
-            <NavigationMenuContent>
+            <NavigationMenuContent className="p-2">
               <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-2">
-                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
+                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col items-start justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
                     <Link to="/">
-                      <div className="text-lg font-medium">shadcn/ui</div>
+                      <div className="text-lg font-medium">Survey</div>
                       <p className="text-muted-foreground text-sm leading-tight">
-                        Beautifully designed components built with Radix UI and Tailwind CSS.
+                        Easily collect reliable and trustworthy survey results from your participants
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -64,7 +64,7 @@ export default function Navigation() {
                         All surveys
                       </div>
                       <p className="text-muted-foreground line-clamp-2 text-sm leading-tight">
-                        List all surveys
+                        Explore all existing ones and join the survey to get the reward.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -76,7 +76,7 @@ export default function Navigation() {
                         Create survey
                       </div>
                       <p className="text-muted-foreground line-clamp-2 text-sm leading-tight">
-                        Create survey
+                        Distribute rewards as you wish to obtain reliable results.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -87,14 +87,14 @@ export default function Navigation() {
 
           <NavigationMenuItem>
             <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
-            <NavigationMenuContent>
+            <NavigationMenuContent className="p-2">
               <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-2">
-                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
+                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col items-start justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
                     <Link to="/">
-                      <div className="text-lg font-medium">shadcn/ui</div>
+                      <div className="text-lg font-medium">Archive</div>
                       <p className="text-muted-foreground text-sm leading-tight">
-                        Beautifully designed components built with Radix UI and Tailwind CSS.
+                        Access finished or past surveys for reference.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -106,7 +106,7 @@ export default function Navigation() {
                         Finished surveys
                       </div>
                       <p className="text-muted-foreground line-clamp-2 text-sm leading-tight">
-                        Finished surveys
+                        Browse the top trending surveys from previous periods.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -117,14 +117,14 @@ export default function Navigation() {
 
           <NavigationMenuItem>
             <NavigationMenuTrigger>Profile</NavigationMenuTrigger>
-            <NavigationMenuContent>
+            <NavigationMenuContent className="p-2">
               <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-2">
-                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
+                  <NavigationMenuLink asChild className="from-muted/50 to-muted flex h-full w-full flex-col items-start justify-center rounded-md bg-linear-to-b no-underline outline-hidden select-none">
                     <Link to="/">
-                      <div className="text-lg font-medium">shadcn/ui</div>
+                      <div className="text-lg font-medium">Profile</div>
                       <p className="text-muted-foreground text-sm leading-tight">
-                        Beautifully designed components built with Radix UI and Tailwind CSS.
+                        Manage the surveys you created and the responses you submitted.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -136,7 +136,7 @@ export default function Navigation() {
                         My surveys
                       </div>
                       <p className="text-muted-foreground line-clamp-2 text-sm leading-tight">
-                        My surveys
+                        Check the surveys you created and track their progress.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -148,7 +148,7 @@ export default function Navigation() {
                         My responses
                       </div>
                       <p className="text-muted-foreground line-clamp-2 text-sm leading-tight">
-                        My responses
+                        Review the surveys you joined and the rewards you earned.
                       </p>
                     </Link>
                   </NavigationMenuLink>

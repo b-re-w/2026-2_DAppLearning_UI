@@ -1,5 +1,5 @@
-import type { DateTime } from "luxon";
 import { supabase } from "~/postgres/supabase-client";
+
 
 export const getNumberData = async (
   lastStart: string,
@@ -21,7 +21,7 @@ export const getNumberData = async (
     const thisWeekCount = thisWeek.reduce((sum, value) => sum + value.count!, 0);
     return {
       value: thisWeekCount.toString(),
-      trendValue: ((thisWeekCount / (lastWeekCount || 1)) * 100).toString(),
+      trendValue: ((thisWeekCount / (lastWeekCount || 1)) * 100).toFixed(1),
       upAndDown: thisWeekCount > lastWeekCount,
     };
   } else {
