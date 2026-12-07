@@ -2,6 +2,28 @@ import { createPublicClient, getContract, http } from "viem";
 import SurveyCard from "../components/survey-card";
 import { CHAIN, SURVEY_ABI, SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
 import { useEffect, useState } from "react";
+import type { Route } from "./+types/all-surveys";
+import { supabase } from "~/postgres/supabase-client";
+
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const { data, error } = await supabase
+    .from("all_survey_overview")
+    .select("*");
+  if (!error) {
+    return data.map((s) => {
+      return {
+        title: s.title!,
+        description: s.description!,
+        view: s.view,
+        count: s.count!,
+        image: s.image,
+        address: s.id!,
+      };
+    });
+  } else {
+    return [];
+  }
+};
 
 interface SurveyMeta {
   title: string;
@@ -12,8 +34,10 @@ interface SurveyMeta {
   address: string;
 }
 
-export default function AllSurveys() {
-  const [surveys, setSurveys] = useState<SurveyMeta[]>([]);
+
+
+export default function AllSurveys({ loaderData }: Route.ComponentProps) {
+  const [surveys, setSurveys] = useState<SurveyMeta[]>(loaderData);
 
   const onChainLoader = async () => {
     const client = createPublicClient({
@@ -69,11 +93,11 @@ export default function AllSurveys() {
       setSurveys(onchainSurveys);
     };
     onChainData();
-    const offChainData = async () => {
-      const onchainSurveys = await offChainLoader();
-      setSurveys(onchainSurveys);
-    };
-    offChainData();
+    // const offChainData = async () => {
+    //   const onchainSurveys = await offChainLoader();
+    //   setSurveys(onchainSurveys);
+    // };
+    // offChainData();
   }, []);
 
   return (
@@ -87,9 +111,9 @@ export default function AllSurveys() {
           key={index}
           title={survey.title}
           description={survey.description}
-          view={1600}
+          view={survey.view ?? 0}
           count={survey.count}
-          image={"https://avatars.githubusercontent.com/u/81044362?v=4"}
+          image={survey.image!}
           address={survey.address}
         />
       ))}
