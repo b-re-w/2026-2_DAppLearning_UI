@@ -80,7 +80,7 @@ export default function App() {
   //const tsxElement = <h1 className="title">Hello</h1>
   //const tsElement = React.createElement("h1", { className: "title" }, "Hello");
   return (
-    <div className="flex justify-center items-center py-20 px-5 h-screen">
+    <div className="flex justify-center py-20 px-5 h-screen">
       {/* {tsxElement} */}
       {/* {tsElement} */}
       <Navigation />
